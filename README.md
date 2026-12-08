@@ -2,8 +2,13 @@
 
 Telegram-bot for personal finance tracking via receipt photos.
 
+## Highlights
+- Receipt & bank-screenshot parsing with vision LLMs → strict **JSON validated against JSON Schema**; pluggable provider (Gemini by default, Claude as alternative).
+- **FastAPI** backend for the [Mini App](https://github.com/karzhaneuski/financebot-miniapp) with Telegram `initData` **HMAC verification**.
+- Docker Compose (Postgres, Redis, Alembic migrations), deploy to **fly.io** (`fly.toml`).
+
 ## Features
-- 📸 Receipt parsing via Claude Vision API
+- 📸 Receipt parsing via vision LLMs (Gemini by default, Claude as alternative)
 - 💱 Multi-currency support (PLN, EUR, USD, CZK, BYR)
 - 📊 Statistics with charts (weekly / monthly / yearly)
 - 💰 Budget tracking with alerts
@@ -11,7 +16,7 @@ Telegram-bot for personal finance tracking via receipt photos.
 - 📤 Excel export
 
 ## Stack
-Python 3.12 · aiogram 3 · PostgreSQL 16 · Redis 7 · Claude Vision API · Docker
+Python 3.12 · aiogram 3 · FastAPI · PostgreSQL 16 · Redis 7 · Alembic · Gemini / Claude (vision, structured JSON output) · Docker · fly.io
 
 ## Quick start
 
